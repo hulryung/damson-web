@@ -7,16 +7,24 @@ import { Callout, Steps, Tabs } from 'nextra/components'
 
 # Installation
 
-Damson runs on **macOS 13 Ventura or later** — check the release notes for the architectures included in each build. Most
+Damson runs on **macOS 13 Ventura or later** on Apple silicon. Most
 people should just grab the signed release; building from source is for
 contributors and the curious.
 
 ## Requirements
 
-- macOS 13 Ventura or later
+- macOS 13 Ventura or later, on a Mac with Apple silicon
 - For building from source: Swift 5.9+ (Xcode toolchain) and Swift Package Manager
 
-## Install the release (recommended)
+## Install with Homebrew
+
+```bash
+brew install --cask hulryung/tap/damson
+```
+
+This also puts `damson-cli`, `damson-crew` and `damson-computer` on your `PATH`.
+
+## Install the release by hand
 
 <Steps>
 

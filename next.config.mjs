@@ -15,7 +15,7 @@ export default withNextra({
     return [
       { source: '/', destination: '/en', permanent: true },
       { source: '/manual/:path*', destination: '/ko/manual/:path*', permanent: true },
-      ...['installation', 'getting-started', 'features', 'tabs-and-panes', 'preset-layouts', 'shell-integration', 'settings', 'glyph-width', 'cli', 'embedding', 'orchard'].map(path => ({
+      ...['installation', 'getting-started', 'features', 'tabs-and-panes', 'preset-layouts', 'shell-integration', 'settings', 'glyph-width', 'faq', 'mac-terminals', 'korean-terminal', 'cli', 'embedding', 'orchard'].map(path => ({
         source: `/${path}/:rest*`, destination: `/en/${path}/:rest*`, permanent: true
       }))
     ]

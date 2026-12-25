@@ -1,0 +1,60 @@
+---
+title: Damson FAQ
+description: Short answers about Damson, the free open-source terminal for macOS — requirements, price, Korean input, proportional fonts, coding agents, and what it does not support.
+---
+
+# Frequently asked questions
+
+## What is Damson?
+
+Damson is a free, open-source terminal emulator made only for macOS. It is written in Swift, draws with Metal and CoreText, and comes with tabs, split panes, a settings window and command-line tools for running coding agents.
+
+## Is Damson free?
+
+Yes. Damson is free and released under the MIT license. It needs no account. The source code is on [GitHub](https://github.com/hulryung/damson).
+
+## Which Macs can run Damson?
+
+Damson needs macOS 13 Ventura or later and a Mac with Apple silicon. The released app is arm64 only, so it does not run on Intel Macs. There are no Linux or Windows versions, and none are planned.
+
+## How do I install Damson?
+
+With Homebrew:
+
+```sh
+brew install --cask hulryung/tap/damson
+```
+
+Or download [Damson.dmg](https://github.com/hulryung/damson/releases/latest/download/Damson.dmg) and drag the app into Applications. The app is signed with a Developer ID and notarized by Apple. See [Installation](/en/installation).
+
+## Does Damson update itself?
+
+Only if you ask it to. Turn on **Settings → Advanced → Automatic Updates**, or choose **Check for Updates…** from the app menu.
+
+## Can a terminal use a proportional font without breaking tables?
+
+Damson can. **View → Proportional Text** (`⌃⌘T`) draws sentences in a proportional font and keeps box borders, rules and column starts on the fixed-width grid. Programs still see an ordinary terminal. See [Proportional text](/en/features/proportional-text).
+
+## Does Korean input work properly?
+
+Korean input is one of the reasons Damson exists. It wakes the macOS input method before your first keystroke, so the first consonant does not get typed on its own, and it draws the syllable you are composing at the cursor. See [Korean input](/en/features/korean-input).
+
+## Can I run Claude Code, Codex and other coding agents in Damson?
+
+Yes. Any command-line agent runs in a normal pane. **Tools → Agent Activity** lists agents and puts the ones waiting for you first; it can observe Claude Code directly, and Codex reports its state through hooks that you install and approve. `damson-crew` starts one agent per task, each in its own tab and, if you like, its own Git worktree. See [Running coding agents](/en/manual/agents).
+
+## Does Damson support tmux?
+
+tmux runs inside Damson as it does in any terminal. Damson does not support tmux control mode (`tmux -CC`), which turns tmux windows into native tabs. If you rely on that, use iTerm2.
+
+## Can Damson show images in the terminal?
+
+No. Damson does not display inline images through the Sixel, Kitty or iTerm2 protocols.
+
+## Is Damson stable?
+
+Damson is in active beta. Its developer uses it every day and releases often. Please report problems in [GitHub Issues](https://github.com/hulryung/damson/issues).
+
+## How does Damson compare with Ghostty, iTerm2 and others?
+
+See [Mac terminals compared](/en/mac-terminals), which also says when another terminal is the better choice.

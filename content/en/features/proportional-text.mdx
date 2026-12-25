@@ -1,0 +1,36 @@
+---
+title: Proportional text in a terminal
+description: Read terminal output in a proportional font while tables, box borders and columns stay aligned. How Damson's Proportional Text works on macOS, and its limits.
+---
+
+# Proportional text in a terminal
+
+Terminals use fixed-width fonts because programs line things up by counting characters. That suits code and tables, but makes long explanations harder to read. Damson can draw the sentences in a proportional font and leave everything that needs alignment on the grid.
+
+![The same terminal output with proportional text off and on. Sentences become narrower and easier to read; the table borders stay in the same place.](/media/features/proportional-text-en.png)
+
+*Both halves show the same output, drawn by Damson's own renderer with Menlo and the macOS system font.*
+
+## Turn it on
+
+Choose **View → Proportional Text** or press `⌃⌘T`. Press it again to go back. It is off by default.
+
+To choose fonts, open **Settings → Appearance**. **Compare Fonts…** shows every combination side by side.
+
+## What changes and what stays
+
+| Drawn in the proportional font | Kept on the fixed-width grid |
+| --- | --- |
+| Sentences, words, numbers and punctuation | Box borders, rules such as `-----`, and icons |
+| Korean and other scripts | The start of each column, line height and cell size |
+
+Only the drawing changes. The program in the terminal still sees the same rows and columns, so nothing needs to be configured in your shell, editor or coding agent.
+
+## Limits
+
+- Columns separated by a single space can drift, because one space looks like a gap between words. Press `⌃⌘T` when you need every column exact.
+- Programming ligatures are not applied while it is on.
+
+## Requirements
+
+Proportional Text needs Damson 0.15.0 or later. [Install Damson](/en/installation) or read the [FAQ](/en/faq).

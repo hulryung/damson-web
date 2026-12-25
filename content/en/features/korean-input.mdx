@@ -5,9 +5,8 @@ description: Damson fixes the macOS Korean IME first-jamo race so the first lett
 
 # Korean Input
 
-If you write Korean in a terminal, you know the tax: you start typing and the
-first jamo vanishes, or a fast burst tangles the composition. Damson removes
-that tax entirely.
+In some terminals the first Korean consonant is typed on its own, or a fast burst
+tangles the composition. Damson was built to avoid both.
 
 ## What works
 
@@ -19,13 +18,13 @@ that tax entirely.
   appears exactly where it belongs in the line, underlined as the IME marks it,
   not floating in a detached box.
 
-## Why other terminals drop the first letter
+## Why the first letter goes wrong
 
 The macOS Korean IME has subtle timing races between when a key event arrives and
-when the input client is asked to commit or update marked text. Terminals that
-treat IME as an afterthought hit those races and lose the first jamo. Damson
-implements a proper `NSTextInputClient` adapter and resolved the races
-specifically — so the behavior is correct, not lucky.
+when the input client is asked to commit or update marked text. If a key
+arrives before the input method is ready, the first jamo is typed on its own.
+Damson wakes the input method before your first keystroke. For symptoms and fixes
+in any terminal, see [Fixing Korean input in Mac terminals](/en/korean-terminal).
 
 ## Font fallback for Korean
 

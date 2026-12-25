@@ -13,6 +13,8 @@ export default {
   manual: 'User Manual',
   installation: 'Installation',
   'getting-started': 'Getting Started',
+  faq: 'FAQ',
+  'mac-terminals': 'Mac Terminals Compared',
   '-- features': {
     type: 'separator',
     title: 'Features'
@@ -22,6 +24,7 @@ export default {
   'preset-layouts': 'Preset Layouts',
   'shell-integration': 'Shell Integration',
   settings: 'Settings',
+  'korean-terminal': 'Korean Input Problems',
   'glyph-width': 'Symbol & CJK Width',
   '-- advanced': {
     type: 'separator',

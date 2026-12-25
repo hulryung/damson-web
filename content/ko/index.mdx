@@ -1,6 +1,6 @@
 ---
 title: Mac을 위해 만든 터미널
-description: 부드러운 스크롤, 정확한 한글 입력, 분할 화면과 AI 작업 관리. Swift와 Metal로 만든 macOS 전용 터미널 Damson.
+description: Damson은 Swift와 Metal로 만든 무료 오픈 소스 맥 터미널입니다. 정확한 한글 입력, 부드러운 스크롤, 가변 글꼴, 분할 화면과 AI 에이전트 관리를 제공합니다.
 ---
 
 import { Cards } from 'nextra/components'
@@ -14,7 +14,7 @@ import { Cards } from 'nextra/components'
     <a className="primary" href="https://github.com/hulryung/damson/releases/latest/download/Damson.dmg">↓ Mac용 다운로드</a>
     <a className="secondary" href="/ko/manual">사용 설명서 →</a>
   </div>
-  <small>무료·오픈 소스 · Apple 공증 · 자동 업데이트 지원</small>
+  <small>무료·오픈 소스 · Apple 공증 · Apple Silicon<br /><code>{'brew install --cask hulryung/tap/damson'}</code></small>
 </section>
 <section className="damson-termwrap">
   <video className="damson-promo promo-motion" autoPlay muted loop playsInline controls preload="metadata" poster="/media/damson-promo-ko-poster.png" aria-label="실제 Damson 터미널과 분할 작업 공간을 보여주는 4.8초 소개 영상"><source src="/media/damson-promo-ko.mp4" type="video/mp4" /></video>
@@ -27,6 +27,7 @@ import { Cards } from 'nextra/components'
     <a className="damson-card" href="/ko/features/smooth-scrolling"><h3>부드러운 스크롤</h3><p>지원 화면에서 최대 120Hz. 픽셀 단위 이동과 관성으로 이전 출력을 자연스럽게 탐색합니다.</p></a>
     <a className="damson-card" href="/ko/features/korean-input"><h3>한글 입력에 집중</h3><p>첫 자모와 조합 중인 글자를 macOS 입력기와 함께 처리하고, 한글과 기호의 폭을 맞춥니다.</p></a>
     <a className="damson-card" href="/ko/features/gpu-rendering"><h3>Metal로 그리는 화면</h3><p>풍부한 색상, 합자, 두 칸 문자와 컬러 이모지. CoreText와 GPU로 텍스트를 표시합니다.</p></a>
+    <a className="damson-card" href="/ko/features/proportional-text"><h3>가변 글꼴, 맞춰진 표</h3><p>긴 글은 가변 글꼴로 읽고 표와 테두리는 격자에 맞춥니다. 단축키 하나로 켜고 끕니다.</p></a>
     <a className="damson-card" href="/ko/tabs-and-panes"><h3>탭·분할·화면 구성</h3><p>여러 작업을 나란히 보고, 단축키와 프리셋으로 익숙한 작업 공간을 빠르게 만드세요.</p></a>
     <a className="damson-card" href="/ko/manual/agents"><h3>AI 작업을 한곳에서</h3><p>에이전트를 그룹으로 실행하고 작업 트리를 분리합니다. 의존성과 검증을 연결해 결과를 확인하세요.</p></a>
     <a className="damson-card" href="/ko/manual/computer-control"><h3>데스크톱 제어</h3><p>Damson Computer로 앱 화면을 살펴보고 입력과 캡처를 실행합니다. 사용자 입력 시 제어가 멈춥니다.</p></a>
@@ -38,6 +39,8 @@ import { Cards } from 'nextra/components'
 
 <Cards>
   <Cards.Card title="화면 효과 갤러리" href="/ko/features/screen-effects" arrow />
+  <Cards.Card title="자주 묻는 질문" href="/ko/faq" arrow />
+  <Cards.Card title="맥 터미널 비교" href="/ko/mac-terminals" arrow />
   <Cards.Card title="설치" href="/ko/installation" arrow />
   <Cards.Card title="빠른 시작" href="/ko/getting-started" arrow />
   <Cards.Card title="사용 설명서" href="/ko/manual" arrow />

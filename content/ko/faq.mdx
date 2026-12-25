@@ -1,0 +1,60 @@
+---
+title: Damson 자주 묻는 질문
+description: 무료 오픈 소스 맥 터미널 Damson의 지원 사양, 설치, 한글 입력, 가변 글꼴, 코딩 에이전트와 지원하지 않는 기능을 짧게 답합니다.
+---
+
+# 자주 묻는 질문
+
+## Damson은 어떤 앱인가요?
+
+Damson은 macOS 전용 무료 오픈 소스 터미널입니다. Swift로 만들었고 Metal과 CoreText로 화면을 그립니다. 탭, 분할 화면, 설정 창과 코딩 에이전트 실행용 명령줄 도구가 들어 있습니다.
+
+## 무료인가요?
+
+네. MIT 라이선스로 공개한 무료 앱이며 계정도 필요 없습니다. 소스 코드는 [GitHub](https://github.com/hulryung/damson)에 있습니다.
+
+## 어떤 맥에서 쓸 수 있나요?
+
+macOS 13 Ventura 이상이 설치된 Apple Silicon 맥에서 쓸 수 있습니다. 배포본은 arm64 전용이라 Intel 맥에서는 실행되지 않습니다. Linux와 Windows용은 없으며 만들 계획도 없습니다.
+
+## 어떻게 설치하나요?
+
+Homebrew를 쓴다면 다음 명령을 실행하세요.
+
+```sh
+brew install --cask hulryung/tap/damson
+```
+
+또는 [Damson.dmg](https://github.com/hulryung/damson/releases/latest/download/Damson.dmg)를 내려받아 앱을 응용 프로그램 폴더로 옮기세요. Developer ID로 서명하고 Apple 공증을 받았습니다. 자세한 내용은 [설치](/ko/installation)에 있습니다.
+
+## 자동으로 업데이트되나요?
+
+기본값은 꺼짐입니다. **Settings → Advanced → Automatic Updates**를 켜거나, 앱 메뉴에서 **Check for Updates…**를 선택하세요.
+
+## 터미널에서 한글 첫 글자가 분리되지 않나요?
+
+Damson은 첫 키를 누르기 전에 macOS 입력기를 미리 깨워 두어 `ㅎ한글`처럼 첫 자음이 따로 입력되는 문제를 막습니다. 다른 터미널에서 겪는 증상과 해결 방법은 [맥 터미널 한글 입력 문제](/ko/korean-terminal)에 정리했습니다.
+
+## 가변 글꼴을 써도 표가 깨지지 않나요?
+
+**View → Proportional Text**(`⌃⌘T`)를 켜면 문장은 가변 글꼴로 그리고 테두리, 선, 열 시작 위치는 고정폭 격자에 맞춥니다. 프로그램은 평소와 같은 터미널로 인식합니다. [가변 글꼴](/ko/features/proportional-text)에서 비교 화면을 볼 수 있습니다.
+
+## Claude Code나 Codex를 돌릴 수 있나요?
+
+네. 명령줄 에이전트는 모두 일반 화면에서 실행됩니다. **Tools → Agent Activity**는 응답을 기다리는 에이전트를 맨 위에 보여 줍니다. Claude Code는 바로 감지하고, Codex는 훅을 설치하고 승인하면 상태를 알려 줍니다. `damson-crew`를 쓰면 작업마다 탭과 Git worktree를 나눠 실행할 수 있습니다. [여러 에이전트 실행](/ko/manual/agents)을 참고하세요.
+
+## tmux를 지원하나요?
+
+일반 tmux는 다른 터미널과 똑같이 쓸 수 있습니다. tmux 창을 앱의 탭으로 바꿔 주는 제어 모드(`tmux -CC`)는 지원하지 않습니다. 이 기능이 꼭 필요하면 iTerm2를 쓰세요.
+
+## 터미널 안에 이미지를 표시할 수 있나요?
+
+아니요. Sixel, Kitty, iTerm2 방식의 이미지 표시는 지원하지 않습니다.
+
+## 안정적인가요?
+
+아직 베타입니다. 개발자가 매일 쓰면서 자주 업데이트합니다. 문제를 발견하면 [GitHub 이슈](https://github.com/hulryung/damson/issues)로 알려 주세요.
+
+## Ghostty나 iTerm2와는 무엇이 다른가요?
+
+[맥 터미널 비교](/ko/mac-terminals)에 차이와 다른 터미널이 더 나은 경우를 함께 적었습니다.

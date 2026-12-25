@@ -13,6 +13,8 @@ export default {
   manual: '사용 설명서',
   installation: '설치',
   'getting-started': '빠른 시작',
+  faq: '자주 묻는 질문',
+  'mac-terminals': '맥 터미널 비교',
   '-- features': {
     type: 'separator',
     title: '기능'
@@ -22,6 +24,7 @@ export default {
   'preset-layouts': '화면 구성 프리셋',
   'shell-integration': '셸 통합',
   settings: '설정',
+  'korean-terminal': '한글 입력 문제 해결',
   'glyph-width': '기호와 한글 폭',
   '-- advanced': {
     type: 'separator',

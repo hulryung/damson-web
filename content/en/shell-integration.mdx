@@ -47,14 +47,6 @@ Paths are resolved against the session's working directory, and **only real,
 existing files are made clickable** — so you won't chase dead links.
 
 <Callout type="info">
-  These features rely on your shell emitting OSC 133 prompt marks. Most modern
-  shell-integration snippets (for zsh, bash, fish) set them up; once they're in
-  place, prompt navigation and "copy last output" light up automatically.
+  Damson sets this up by itself for zsh, bash and fish, without changing your
+  dotfiles. Other shells work too if they emit OSC 133 prompt marks.
 </Callout>
-
-## tmux control mode
-
-Damson can speak tmux **control mode**: a real tmux session is driven through
-Damson's native tabs and panes, so multiplexed sessions feel like first-class
-Damson windows rather than text inside a terminal. See `docs/TMUX-INTEGRATION.md`
-in the repository for the details.

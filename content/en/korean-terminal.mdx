@@ -1,0 +1,50 @@
+---
+title: Fixing Korean input in Mac terminals
+description: Why the first Hangul consonant is typed on its own (ㅎ한글) in some macOS terminals, how that differs from decomposed file names, and how to fix each.
+---
+
+# Fixing Korean input in Mac terminals
+
+Broken Hangul in a Mac terminal has several unrelated causes. Start from the symptom.
+
+| Symptom | Cause |
+| --- | --- |
+| The first consonant is typed on its own: `ㅎ한글` | The connection between the terminal and the macOS input method |
+| File names appear as loose letters: `ㅎㅏㄴㄱㅡㄹ` | File names stored in decomposed Unicode (NFD) |
+| Wide gaps between syllables, or crooked tables | Font and character width |
+
+## The first consonant is typed on its own
+
+The Korean input method runs in a separate process. If the first key arrives before the terminal is connected to it, the key skips the input method and `ㅎ` is typed as it is. We found two cases while building Damson.
+
+1. **After every switch to Korean.** This happened when the program ran as a bare executable rather than an app bundle. Install and open the terminal as a `.app`.
+2. **Once, right after launch.** This can remain even in an app bundle. When a window opens, Damson sends one synthetic key event to the input method so the connection is ready. That event never reaches your shell.
+
+Similar problems have been reported elsewhere. [Alacritty #6942](https://github.com/alacritty/alacritty/issues/6942), [winit #3095](https://github.com/rust-windowing/winit/issues/3095) and [Ghostty #13235](https://github.com/ghostty-org/ghostty/issues/13235) were open on December 25, 2026. Try the latest version of your terminal first.
+
+If you develop a macOS app with its own text input, our [implementation notes](https://github.com/hulryung/damson/blob/main/docs/KOREAN-IME.md) cover what we tried and what worked.
+
+## File names appear as loose letters
+
+This is not an input problem. Unicode can store `한` as one character (NFC) or as `ㅎ`, `ㅏ`, `ㄴ` (NFD). Some file names created on a Mac use NFD, and programs that do not combine the parts show them separately.
+
+`convmv` can rename the files. Without `--notest` it only shows what would change.
+
+```sh
+brew install convmv
+convmv -f utf8 -t utf8 --nfc -r folder
+```
+
+Damson combines the parts when drawing and does not rename anything.
+
+## Wide gaps or crooked tables
+
+A terminal gives each Hangul syllable two cells. If your font has no Hangul, a fallback font fills in, and narrow glyphs leave gaps. A font designed for this, such as D2Coding, helps. For reading, Damson's [proportional text](/en/features/proportional-text) removes the gaps. See also [Symbol and CJK width](/en/glyph-width).
+
+## Try Damson
+
+```sh
+brew install --cask hulryung/tap/damson
+```
+
+Damson is a free, open-source terminal for macOS. See [Korean input](/en/features/korean-input).

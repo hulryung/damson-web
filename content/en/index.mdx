@@ -1,6 +1,6 @@
 ---
 title: The terminal built only for macOS
-description: Damson is a GPU-accelerated terminal written in Swift, built exclusively for macOS — Safari-smooth scrolling, flawless Korean input, and a native Mac feel.
+description: Damson is a free, open-source terminal for macOS, written in Swift and Metal. Smooth trackpad scrolling, reliable Korean input, proportional text and tools for coding agents.
 ---
 
 import { Cards } from 'nextra/components'
@@ -15,7 +15,7 @@ import { Cards } from 'nextra/components'
     <a className="primary" href="https://github.com/hulryung/damson/releases/latest/download/Damson.dmg">↓ Download for macOS</a>
     <a className="secondary" href="/en/manual">User manual →</a>
   </div>
-  <small>Free &amp; open source · Notarized by Apple · Automatic updates built in</small>
+  <small>Free &amp; open source · Notarized by Apple · Apple silicon<br /><code>{'brew install --cask hulryung/tap/damson'}</code></small>
 </section>
 
 <section className="damson-termwrap">
@@ -39,6 +39,10 @@ import { Cards } from 'nextra/components'
       <h3>⚡ The GPU draws everything</h3>
       <p>A Metal renderer handles truecolor, styled text, double-width CJK, color emoji, ligatures, and font fallback without dropping frames.</p>
     </a>
+    <a className="damson-card" href="/en/features/proportional-text">
+      <h3>Proportional text, aligned tables</h3>
+      <p>Read long output in a proportional font while borders and columns stay on the grid. One shortcut switches it on and off.</p>
+    </a>
     <a className="damson-card" href="/en/tabs-and-panes">
       <h3>🧩 Tabs, panes, layouts</h3>
       <p>Split panes with springy animations, drag panes between windows, and one-keystroke preset layouts like 20 / 60 / 20.</p>
@@ -56,7 +60,7 @@ import { Cards } from 'nextra/components'
 
 <section className="damson-why">
   <h2>Why Damson exists</h2>
-  <p>There are plenty of good terminals, but most are cross-platform apps. Built on the lowest common denominator of Linux, Windows, and macOS, they always feel slightly off on a Mac: trackpad momentum stutters, the first letter vanishes when you start typing Korean, and menus don't behave like the rest of your apps.</p>
+  <p>There are plenty of good terminals, but most are cross-platform apps. Built on the lowest common denominator of Linux, Windows, and macOS, they always feel slightly off on a Mac: trackpad momentum stutters, the first Korean letter can come out on its own, and menus don't behave like the rest of your apps.</p>
   <p>Damson starts from the opposite end: <strong>it will never support any platform other than macOS.</strong> The goal isn't “surprisingly smooth for a terminal.” It's a terminal you'd point to as a well-made Mac app.</p>
 </section>
 
@@ -64,6 +68,8 @@ import { Cards } from 'nextra/components'
   <h2>Learn more</h2>
   <Cards>
   <Cards.Card title="Screen effects gallery" href="/en/features/screen-effects" arrow />
+    <Cards.Card title="FAQ" href="/en/faq" arrow />
+    <Cards.Card title="Mac terminals compared" href="/en/mac-terminals" arrow />
     <Cards.Card title="Installation" href="/en/installation" arrow />
     <Cards.Card title="Getting Started" href="/en/getting-started" arrow />
     <Cards.Card title="What Makes It Different" href="/en/features" arrow />

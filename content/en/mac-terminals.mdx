@@ -1,0 +1,41 @@
+---
+title: Mac terminals compared
+description: An honest comparison of terminal emulators for Mac in 2026 — Damson, Ghostty, iTerm2, WezTerm, kitty and Alacritty — with who each one suits and what Damson lacks.
+---
+
+# Mac terminals compared
+
+This page is written by the Damson project, so read it with that in mind. The facts about other terminals come from their own documentation, linked below, and were checked on December 25, 2026.
+
+| Terminal | Runs on | License | Inline images | Good to know |
+| --- | --- | --- | --- | --- |
+| **Damson** | macOS (Apple silicon) | MIT | No | Proportional text with aligned tables, Korean input, tools for coding agents. Beta. |
+| [Ghostty](https://ghostty.org/docs/features) | macOS, Linux | MIT | Yes, Kitty protocol | Native interface on each platform, hundreds of themes |
+| [iTerm2](https://iterm2.com/features.html) | macOS | GPL | Yes, own protocol | tmux windows as native tabs, very large feature set |
+| [WezTerm](https://wezterm.org/features.html) | macOS, Linux, Windows, BSD | MIT | Yes | Built-in multiplexer |
+| [kitty](https://sw.kovidgoyal.net/kitty/) | macOS, Linux, BSD | GPL-3.0 | Yes, Kitty protocol | Scriptable, extended with small programs called kittens |
+| [Alacritty](https://github.com/alacritty/alacritty) | macOS, Linux, Windows, BSD | Apache-2.0 | No | Deliberately small; relies on other programs for extra features |
+
+macOS also includes Apple's own Terminal app, which needs no installation.
+
+## Choose Damson if
+
+- You read long output, such as answers from coding agents, and want a [proportional font](/en/features/proportional-text) without broken tables.
+- You type Korean in the terminal. See [Korean input](/en/features/korean-input).
+- You run several coding agents and want to see [which one is waiting for you](/en/manual/agents).
+- You want a settings window instead of a configuration file, and trackpad scrolling that moves by the pixel.
+
+## Choose another terminal if
+
+- **You use an Intel Mac, Linux or Windows.** Damson does not run there. WezTerm and Alacritty cover the most platforms.
+- **You need images in the terminal.** Use Ghostty, iTerm2, WezTerm or kitty.
+- **You use `tmux -CC`.** Use iTerm2.
+- **You need long-proven software.** Damson is a beta; iTerm2 has been developed for many years.
+
+## Try it
+
+```sh
+brew install --cask hulryung/tap/damson
+```
+
+Damson installs next to your current terminal and changes none of its settings. Found a mistake on this page? [Tell us](https://github.com/hulryung/damson/issues) and we will fix it.
