@@ -1,6 +1,6 @@
 import { generateStaticParamsFor, importPage } from 'nextra/pages'
 import { useMDXComponents as getMDXComponents } from '../../../mdx-components'
-import { SITE, pageUrl, pages } from '../../../lib/site'
+import { SITE, pageUrl, pages, markdownPath } from '../../../lib/site'
 
 export const generateStaticParams = generateStaticParamsFor('mdxPath')
 // Unknown addresses are 404s. Rendering them on demand failed with a 500.
@@ -14,10 +14,10 @@ export async function generateMetadata(props) {
   const route = routeOf(params)
   const url = pageUrl(params.lang, route)
   const { title, description } = metadata
-  const images = [route === 'features/proportional-text' ? `/media/features/proportional-text-${params.lang}.png` : '/og.png']
+  const images = [route === 'effects-tour' ? '/media/effects-tour.jpg' : route === 'updates' || route === 'features/proportional-text' ? `/media/features/proportional-text-${params.lang}.png` : '/og.png']
   return {
     ...metadata,
-    alternates: { canonical: url, languages: { en: pageUrl('en', route), ko: pageUrl('ko', route), 'x-default': pageUrl('en', route) } },
+    alternates: { canonical: url, types: { 'text/markdown': markdownPath(params.lang, route), 'text/plain': params.lang === 'ko' ? '/llms-ko.txt' : '/llms-full.txt' }, languages: { en: pageUrl('en', route), ko: pageUrl('ko', route), 'x-default': pageUrl('en', route) } },
     openGraph: { type: route ? 'article' : 'website', siteName: 'Damson', url, title, description, images, locale: params.lang === 'ko' ? 'ko_KR' : 'en_US' },
     twitter: { card: 'summary_large_image', title, description, images }
   }
@@ -56,6 +56,16 @@ function structuredData(lang, route) {
         app
       ]
     : [{ '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Damson', url: SITE, inLanguage: lang }, app]
+  if (route === 'effects-tour') {
+    const id = url + '#video'
+    graph[0].video = { '@id': id }
+    graph.push({
+      '@type': 'VideoObject', '@id': id, name: page.title, description: page.description,
+      thumbnailUrl: SITE + '/media/effects-tour.jpg', contentUrl: SITE + '/media/effects-tour.mp4',
+      uploadDate: '2026-12-25', duration: 'PT14.4S',
+      transcript: page.body.split('\n').filter(line => line.startsWith('- **00:')).join(' ').replace(/[*]/g, '')
+    })
+  }
   if (route === 'faq') graph.push({
     '@type': 'FAQPage',
     mainEntity: page.body.split(/^## /m).slice(1).map(section => {

@@ -1,0 +1,26 @@
+---
+title: Damson 0.15 updates — proportional text and lower GPU use
+description: Read long AI responses in a proportional font, see GPU power measurements for translucent windows and learn which terminal effects keep the GPU active.
+---
+
+# What’s new in Damson 0.15
+
+December 25, 2026 · [Download for Mac](https://github.com/hulryung/damson/releases/latest/download/Damson.dmg) · [Installation guide](/en/installation)
+
+## Switch fonts for long replies
+
+Press **⌃⌘T** while reading a long explanation from Claude Code or Codex. Prose uses a proportional font while box borders and column starts stay on the grid. Preview font pairs in **Appearance → Compare Fonts**.
+
+![Proportional text and table alignment in Damson](/media/features/proportional-text-en.png)
+
+Single-space columns can drift, and programming ligatures are disabled in this mode. Press the shortcut again for exact alignment. [Proportional text guide](/en/features/proportional-text) · [0.15.0 release](https://github.com/hulryung/damson/releases/tag/v0.15.0)
+
+## Lower GPU power with translucent windows
+
+Version 0.15.1 keeps the window shadow fixed between frames. In a test with steady output in a large window at 95% opacity on an M5 Mac, **system-wide GPU power fell from about 2.8 W to 0.2 W**. Results depend on the device and workload. [0.15.1 measurements](https://github.com/hulryung/damson/releases/tag/v0.15.1)
+
+## See CPU and GPU costs in Settings
+
+Since 0.15.2, selecting a demanding option shows a note under the setting. Rain, snow and underwater effects keep the GPU busy while the window is visible, even with no new output. Choose **Screen Effect → None** to conserve battery.
+
+[Watch the three effects](/en/effects-tour) · [0.15.2 release](https://github.com/hulryung/damson/releases/tag/v0.15.2)

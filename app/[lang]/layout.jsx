@@ -27,7 +27,7 @@ export default async function RootLayout({ children, params }) {
     <LanguageSwitch lang={lang} />
     <a href="https://github.com/hulryung/damson/releases/latest/download/Damson.dmg" className="nav-download">{ko ? '다운로드' : 'Download'}</a>
   </Navbar>
-  const footer = <Footer><span>MIT {new Date().getFullYear()} © <a href="https://github.com/hulryung/damson">Damson</a> · {ko ? 'Mac을 위해 만든 터미널.' : 'The terminal built only for macOS.'}</span></Footer>
+  const footer = <Footer><span>MIT {new Date().getFullYear()} © <a href="https://github.com/hulryung/damson">Damson</a> · {ko ? 'Mac을 위해 만든 터미널.' : 'The terminal built only for macOS.'} · <a href="/llms.txt">{ko ? 'AI 문서 색인' : 'AI documentation index'}</a></span></Footer>
   return <html lang={lang} dir="ltr" suppressHydrationWarning><Head color={{ hue:270, saturation:90 }} /><body>
     <Layout navbar={navbar} footer={footer} pageMap={await getPageMap(`/${lang}`)}
       docsRepositoryBase="https://github.com/hulryung/damson-web/tree/main"

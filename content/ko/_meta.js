@@ -10,6 +10,8 @@ export default {
       timestamp: false
     }
   },
+  updates: '새로운 기능',
+  'effects-tour': '화면 효과 영상',
   manual: '사용 설명서',
   installation: '설치',
   'getting-started': '빠른 시작',

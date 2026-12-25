@@ -10,6 +10,8 @@ export default {
       timestamp: false
     }
   },
+  updates: 'What’s new',
+  'effects-tour': 'Screen effects video',
   manual: 'User Manual',
   installation: 'Installation',
   'getting-started': 'Getting Started',

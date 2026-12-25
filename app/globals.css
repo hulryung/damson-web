@@ -284,3 +284,31 @@ body:has(.damson-landing) aside.nextra-sidebar { display: none; }
 .effect-frames img, .effect-frames video { width: 100%; height: auto; aspect-ratio: 1018 / 436; border-radius: 10px; background: #12131a; }
 .effect-note { font-size: .8rem; opacity: .75; line-height: 1.6; }
 @media(max-width: 700px) { .effect-frames.comparing { grid-template-columns: 1fr; } .effect-gallery { padding: .8rem; } }
+
+.tour-link {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  max-width: 46rem;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 1px solid #9571de55;
+  border-radius: 1rem;
+  background: #9563e50a;
+  text-decoration: none;
+}
+.tour-link:hover { border-color: #986bec; }
+.tour-link img, .effects-film { width: 100%; height: auto; border-radius: .65rem; }
+.tour-link h3 { font-size: 1.2rem; font-weight: 700; margin: .4rem 0; }
+.tour-link small { color: var(--damson-plum); font-weight: 700; }
+.dark .tour-link small { color: #c4b5fd; }
+.tour-link p { font-size: .95rem; }
+.effects-film { aspect-ratio: 16 / 9; margin-top: 1.5rem; background: #11101b; }
+[lang="ko"] .damson-landing { word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .tour-link { grid-template-columns: 1fr; }
+  .damson-landing .damson-hero { padding-inline: .8rem; margin-top: 1rem; }
+  .damson-landing .damson-hero h1 { font-size: clamp(1.6rem, 7.6vw, 2.6rem); }
+  .damson-hero small code { white-space: normal; }
+}

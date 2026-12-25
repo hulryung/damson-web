@@ -1,4 +1,4 @@
-import { pages } from '../../lib/site'
+import { markdownPath, pages } from '../../lib/site'
 
 export const dynamic = 'force-static'
 
@@ -12,10 +12,13 @@ const INTRO = `# Damson
 - Status: active beta. It does not display inline images (Sixel, Kitty or iTerm2 protocols) and has no tmux control mode.
 - Source code: https://github.com/hulryung/damson
 - Full text of the English documentation: https://damson.app/llms-full.txt
+- 한국어 전체 문서: https://damson.app/llms-ko.txt
+- Release highlights: https://damson.app/en/updates
+- Demo and visual transcript: https://damson.app/en/effects-tour
 `
 
 export function GET() {
-  const list = lang => pages(lang).map(p => `- [${p.title}](${p.url}): ${p.description}`).join('\n')
+  const list = lang => pages(lang).map(p => `- [${p.title}](${p.url}) ([Markdown](https://damson.app${markdownPath(lang, p.route)})): ${p.description}`).join('\n')
   return new Response(`${INTRO}\n## Documentation\n\n${list('en')}\n\n## 한국어 문서\n\n${list('ko')}\n`,
     { headers: { 'content-type': 'text/plain; charset=utf-8' } })
 }
