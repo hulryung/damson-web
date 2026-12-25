@@ -11,6 +11,7 @@ export default {
     }
   },
   updates: 'What’s new',
+  retro: 'Retro CRT film',
   'effects-tour': 'Screen effects video',
   manual: 'User Manual',
   installation: 'Installation',

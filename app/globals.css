@@ -312,3 +312,6 @@ body:has(.damson-landing) aside.nextra-sidebar { display: none; }
   .damson-landing .damson-hero h1 { font-size: clamp(1.6rem, 7.6vw, 2.6rem); }
   .damson-hero small code { white-space: normal; }
 }
+
+.damson-termwrap .damson-promo { height: auto; aspect-ratio: 16 / 9; }
+.damson-term-caption a { display: inline-block; text-decoration: underline; text-underline-offset: .22em; }

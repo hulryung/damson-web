@@ -1,6 +1,6 @@
 import { generateStaticParamsFor, importPage } from 'nextra/pages'
 import { useMDXComponents as getMDXComponents } from '../../../mdx-components'
-import { SITE, pageUrl, pages, markdownPath } from '../../../lib/site'
+import { SITE, films, pageUrl, pages, markdownPath } from '../../../lib/site'
 
 export const generateStaticParams = generateStaticParamsFor('mdxPath')
 // Unknown addresses are 404s. Rendering them on demand failed with a 500.
@@ -14,7 +14,12 @@ export async function generateMetadata(props) {
   const route = routeOf(params)
   const url = pageUrl(params.lang, route)
   const { title, description } = metadata
-  const images = [route === 'markdown-prism' ? '/media/features/markdown-prism.png' : route === 'effects-tour' ? '/media/effects-tour.jpg' : route === 'updates' || route === 'features/proportional-text' ? `/media/features/proportional-text-${params.lang}.png` : '/og.png']
+  const images = [
+    films[route] ? `/media/${films[route].file}.jpg`
+      : route === 'markdown-prism' ? '/media/features/markdown-prism.png'
+      : route === 'updates' || route === 'features/proportional-text' ? `/media/features/proportional-text-${params.lang}.png`
+      : '/og.png'
+  ]
   return {
     ...metadata,
     alternates: { canonical: url, types: { 'text/markdown': markdownPath(params.lang, route), 'text/plain': params.lang === 'ko' ? '/llms-ko.txt' : '/llms-full.txt' }, languages: { en: pageUrl('en', route), ko: pageUrl('ko', route), 'x-default': pageUrl('en', route) } },
@@ -56,13 +61,14 @@ function structuredData(lang, route) {
         app
       ]
     : [{ '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Damson', url: SITE, inLanguage: lang }, app]
-  if (route === 'effects-tour') {
+  const film = films[route]
+  if (film) {
     const id = url + '#video'
     graph[0].video = { '@id': id }
     graph.push({
       '@type': 'VideoObject', '@id': id, name: page.title, description: page.description,
-      thumbnailUrl: SITE + '/media/effects-tour.jpg', contentUrl: SITE + '/media/effects-tour.mp4',
-      uploadDate: '2026-12-25', duration: 'PT14.4S',
+      thumbnailUrl: SITE + `/media/${film.file}.jpg`, contentUrl: SITE + `/media/${film.file}.mp4`,
+      uploadDate: film.date, duration: `PT${film.seconds}S`,
       transcript: page.body.split('\n').filter(line => line.startsWith('- **00:')).join(' ').replace(/[*]/g, '')
     })
   }

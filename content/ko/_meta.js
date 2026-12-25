@@ -11,6 +11,7 @@ export default {
     }
   },
   updates: '새로운 기능',
+  retro: 'CRT 소개 영상',
   'effects-tour': '화면 효과 영상',
   manual: '사용 설명서',
   installation: '설치',
