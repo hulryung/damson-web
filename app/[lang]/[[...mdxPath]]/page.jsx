@@ -14,7 +14,7 @@ export async function generateMetadata(props) {
   const route = routeOf(params)
   const url = pageUrl(params.lang, route)
   const { title, description } = metadata
-  const images = [route === 'effects-tour' ? '/media/effects-tour.jpg' : route === 'updates' || route === 'features/proportional-text' ? `/media/features/proportional-text-${params.lang}.png` : '/og.png']
+  const images = [route === 'markdown-prism' ? '/media/features/markdown-prism.png' : route === 'effects-tour' ? '/media/effects-tour.jpg' : route === 'updates' || route === 'features/proportional-text' ? `/media/features/proportional-text-${params.lang}.png` : '/og.png']
   return {
     ...metadata,
     alternates: { canonical: url, types: { 'text/markdown': markdownPath(params.lang, route), 'text/plain': params.lang === 'ko' ? '/llms-ko.txt' : '/llms-full.txt' }, languages: { en: pageUrl('en', route), ko: pageUrl('ko', route), 'x-default': pageUrl('en', route) } },

@@ -25,6 +25,7 @@ export default {
   'tabs-and-panes': '탭과 분할 화면',
   'preset-layouts': '화면 구성 프리셋',
   'shell-integration': '셸 통합',
+  'markdown-prism': 'Markdown 읽기',
   settings: '설정',
   'korean-terminal': '한글 입력 문제 해결',
   'glyph-width': '기호와 한글 폭',

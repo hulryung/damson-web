@@ -25,6 +25,7 @@ export default {
   'tabs-and-panes': 'Tabs & Panes',
   'preset-layouts': 'Preset Layouts',
   'shell-integration': 'Shell Integration',
+  'markdown-prism': 'Reading Markdown',
   settings: 'Settings',
   'korean-terminal': 'Korean Input Problems',
   'glyph-width': 'Symbol & CJK Width',

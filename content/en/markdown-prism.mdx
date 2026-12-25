@@ -1,0 +1,35 @@
+---
+title: Read Markdown from the terminal with Markdown Prism
+description: Coding agents write plans and reports as Markdown. ⌘-click the file in Damson and read it in Markdown Prism, a free native Markdown viewer and editor for Mac.
+---
+
+# Read Markdown from the terminal with Markdown Prism
+
+Coding agents such as Claude Code and Codex often leave a plan, a report or a README as a `.md` file. Tables, diagrams and formulas in it are hard to read as raw text. **Markdown Prism** is a free, open-source Mac app that shows them properly. It is made by the developer of Damson.
+
+![Markdown Prism with the editor on the left and the rendered document on the right](/media/features/markdown-prism.png)
+
+## Use it with Damson
+
+1. Install Markdown Prism. It needs macOS 14 Sonoma or later.
+
+   ```sh
+   brew install --cask hulryung/tap/markdown-prism
+   ```
+
+2. In Finder, select any `.md` file, press `⌘I`, choose **Markdown Prism** under **Open with**, and click **Change All…**.
+3. In Damson, hold `⌘` over a path such as `docs/PLAN.md` in the output and click it. The file opens in Markdown Prism.
+
+Leave the document open while the agent keeps working. Markdown Prism refreshes when the file changes on disk.
+
+## What it shows
+
+- GitHub-style tables and task lists, and code in more than 180 languages
+- LaTeX math and Mermaid diagrams
+- A preview in Finder when you press the space bar
+
+Everything is rendered on your Mac without an internet connection.
+
+[Markdown Prism website](https://prism.hulryung.com) · [Source code](https://github.com/hulryung/markdown-prism) · [Download](https://github.com/hulryung/markdown-prism/releases/latest)
+
+The two apps are independent. Damson opens Markdown files in whichever app you choose, and Markdown Prism works without Damson.
