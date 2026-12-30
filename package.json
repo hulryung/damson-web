@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind"
+    "start": "npx wrangler@4 pages dev out",
+    "postbuild": "pagefind --site out --output-path out/_pagefind"
   },
   "dependencies": {
     "next": "^15.1.6",
