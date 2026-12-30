@@ -1,21 +1,39 @@
 ---
-title: Damson 0.16 업데이트 — vim·tmux 복사와 한글 글꼴 선택
-description: SSH 너머 vim과 tmux에서 Mac 클립보드로 복사하기, 라이트·다크 모드를 따라가는 테마, 한글 글꼴 따로 고르기를 소개합니다.
+title: Damson 0.17 업데이트 — 안전한 붙여넣기와 링크, 기능 키
+description: 붙여넣은 글이 저절로 실행되지 않게 막고, 다른 앱을 여는 링크는 먼저 물어봅니다. F1–F12, Home, End, Option+Delete도 터미널 프로그램에서 동작합니다.
 ---
 
-# Damson 0.16에서 달라진 점
+# Damson 0.17에서 달라진 점
 
-2026년 12월 27일 · [Mac용 다운로드](https://github.com/hulryung/damson/releases/latest/download/Damson.dmg) · [설치 안내](/ko/installation)
+2026년 12월 31일 · [Mac용 다운로드](https://github.com/hulryung/damson/releases/latest/download/Damson.dmg) · [설치 안내](/ko/installation)
 
-## vim과 tmux에서 Mac 클립보드로 복사
+## 붙여넣은 글이 저절로 실행되지 않게
+
+웹에서 복사한 글에는 보이지 않는 제어 문자가 숨어 있을 수 있습니다. 이제 이런 문자를 공백으로 바꿔서, 붙여넣기가 도중에 끝나고 명령이 저절로 실행되는 일을 막습니다.
+
+## 링크를 열기 전에 한 번 더 확인
+
+웹과 메일 링크는 전처럼 바로 열립니다. 다른 앱을 여는 링크는 주소를 보여 주고 먼저 묻습니다. 앱이나 스크립트처럼 실행되는 파일은 열지 않고 Finder에서 보여 줍니다.
+
+## 터미널 프로그램에서 동작하는 키
+
+F1–F12, Home, End, Option+Delete가 터미널 프로그램에서 동작합니다. Option+Delete는 앞 단어를 지웁니다. 화살표 키도 프로그램이 요청한 방식에 맞춰 보냅니다.
+
+[0.17.0 릴리스](https://github.com/hulryung/damson/releases/tag/v0.17.0)
+
+## Damson 0.16에서 달라진 점
+
+2026년 12월 27일
+
+### vim과 tmux에서 Mac 클립보드로 복사
 
 vim이나 tmux처럼 OSC 52를 쓰는 프로그램에서 복사한 글이 Mac 클립보드에 들어갑니다. SSH로 접속한 서버에서도 됩니다. 이 방법으로 프로그램이 클립보드를 읽을 수는 없습니다. 기본으로 켜져 있으며 **Settings → Terminal → Selection**에서 끌 수 있습니다.
 
-## 한글 글꼴 따로 고르기
+### 한글 글꼴 따로 고르기
 
 **Settings → Appearance → Korean font**에서 고른 글꼴로 한글을 그립니다. 쓰고 있는 고정폭 글꼴에 한글이 들어 있어도 고른 글꼴을 씁니다. **Automatic**으로 두면 이전과 똑같이 표시합니다.
 
-## 라이트·다크 모드를 따라가는 테마
+### 라이트·다크 모드를 따라가는 테마
 
 **Settings → Appearance → Match macOS appearance**를 켜고 라이트 모드와 다크 모드에 쓸 테마를 하나씩 고르세요. macOS 화면 모드가 바뀌면 열려 있는 창도 바로 바뀝니다. 기본으로는 꺼져 있습니다.
 

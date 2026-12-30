@@ -1,21 +1,39 @@
 ---
-title: Damson 0.16 updates — copy from vim and tmux, and choose a Korean font
-description: Copy from vim and tmux to the Mac clipboard, even over SSH, switch themes with Light and Dark Mode, and pick a separate font for Korean text.
+title: Damson 0.17 updates — safer paste and links, and function keys
+description: Pasted text can no longer run a command by itself, links to other apps ask first, and F1–F12, Home, End and Option+Delete work in terminal programs.
 ---
 
-# What’s new in Damson 0.16
+# What’s new in Damson 0.17
 
-December 27, 2026 · [Download for Mac](https://github.com/hulryung/damson/releases/latest/download/Damson.dmg) · [Installation guide](/en/installation)
+December 31, 2026 · [Download for Mac](https://github.com/hulryung/damson/releases/latest/download/Damson.dmg) · [Installation guide](/en/installation)
 
-## Copy from vim and tmux to the Mac clipboard
+## Pasted text stays text
+
+Copied text can hide control characters. Damson now replaces them with spaces, so a paste can no longer end early and run a command by itself.
+
+## Links are opened with care
+
+Web and mail links open as before. Links to other apps show their address and ask first. Files that would run, such as apps and scripts, are shown in Finder instead.
+
+## Keys that reach your programs
+
+F1–F12, Home, End and Option+Delete now work in terminal programs. Option+Delete deletes the previous word. Arrow keys follow the mode a program asks for.
+
+[0.17.0 release](https://github.com/hulryung/damson/releases/tag/v0.17.0)
+
+## What’s new in Damson 0.16
+
+December 27, 2026
+
+### Copy from vim and tmux to the Mac clipboard
 
 Text copied in vim, tmux or another program that uses OSC 52 now reaches the Mac clipboard, including over SSH. Programs cannot read the clipboard this way. It is on by default. Turn it off in **Settings → Terminal → Selection**.
 
-## Choose the Korean font
+### Choose the Korean font
 
 **Settings → Appearance → Korean font** draws Hangul in the font you pick, even when your fixed-width font has Hangul of its own. **Automatic** keeps things as they were.
 
-## Themes that follow Light and Dark Mode
+### Themes that follow Light and Dark Mode
 
 Turn on **Settings → Appearance → Match macOS appearance** and pick a theme for each mode. Open windows switch right away. It is off by default.
 
