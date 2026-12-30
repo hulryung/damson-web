@@ -33,7 +33,7 @@ export default async function RootLayout({ children, params }) {
       docsRepositoryBase="https://github.com/hulryung/damson-web/tree/main"
       lastUpdated={<LastUpdated locale={lang}>{ko ? '최종 수정일' : 'Last updated on'}</LastUpdated>}
       editLink={ko ? 'GitHub에서 이 문서 수정' : 'Edit this page on GitHub'}
-      feedback={{ content: ko ? '의견 보내기' : 'Give us feedback' }}
+      feedback={{ content: ko ? '의견 보내기' : 'Give us feedback', link: 'https://github.com/hulryung/damson/issues/new/choose' }}
       themeSwitch={ko ? { dark:'어두운 테마', light:'밝은 테마', system:'시스템 설정' } : undefined}
       sidebar={{ defaultMenuCollapseLevel:1, toggleButton:true }}
       toc={{ backToTop: ko ? '맨 위로' : 'Scroll to top', title: ko ? '이 페이지에서' : 'On this page' }}
