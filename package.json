@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx wrangler@4 pages dev out",
+    "start": "npx wrangler@4 dev",
     "postbuild": "pagefind --site out --output-path out/_pagefind"
   },
   "dependencies": {
