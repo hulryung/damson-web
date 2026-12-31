@@ -5,6 +5,7 @@
   "account_id": "622e13db88664b73b0b4ae65912dcbde",
   "compatibility_date": "2026-12-30",
   "workers_dev": true,
+  "routes": [{ "pattern": "damson.app", "custom_domain": true }],
   // Static files only: no Worker code runs.
   "assets": {
     "directory": "./out",
