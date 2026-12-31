@@ -4,7 +4,7 @@ Documentation & marketing site for [**Damson**](https://github.com/hulryung/dams
 *the terminal built only for macOS.*
 
 Built with [Nextra 4](https://nextra.site) (Next.js App Router) and deployed on
-Cloudflare Pages at [damson.app](https://damson.app).
+Cloudflare Workers at [damson.app](https://damson.app).
 
 ## Develop
 
@@ -17,7 +17,7 @@ npm run dev      # http://localhost:3000
 
 ```bash
 npm run build    # next build + Pagefind search index (postbuild)
-npm run start    # serve out/ locally the way Cloudflare Pages does
+npm run start    # serve out/ locally the way Cloudflare does
 ```
 
 The `postbuild` step runs Pagefind to generate the full-text search index into
@@ -35,13 +35,15 @@ and are copied from the main Damson repository.
 
 ## Deploy
 
-The build writes plain files to `out/`, served by Cloudflare Pages at
-[damson.app](https://damson.app). In the Pages project, connect this repository
-and set:
+The build writes plain files to `out/`, served as Cloudflare Workers static
+assets at [damson.app](https://damson.app). Settings are in
+[`wrangler.jsonc`](./wrangler.jsonc). To deploy, signed in to the Cloudflare
+account named there:
 
-- **Production branch:** `main`
-- **Build command:** `npm run build`
-- **Build output directory:** `out`
+```bash
+npm run build
+npx wrangler@4 deploy
+```
 
 Redirects from old addresses are in [`public/_redirects`](./public/_redirects),
 response headers in [`public/_headers`](./public/_headers).
